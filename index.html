@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Velcomx — IT solutions that scale. Web & mobile development, AI development, AI agents, cloud services, data entry and more." />
+  <meta name="theme-color" content="#0a1238" />
+  <title>VELCOMX — Engineering the Digital Future</title>
+
+  <!-- Favicon: VX monogram -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1c54'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-weight='800' font-size='34' text-anchor='middle' fill='%23fff'%3EV%3Ctspan fill='%233b82f6'%3EX%3C/tspan%3E%3C/text%3E%3C/svg%3E" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- Scroll progress -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__logo">
+      <span class="vx">V<span class="vx-x">X</span></span>
+    </div>
+    <div class="preloader__bar"><span id="preloaderFill"></span></div>
+    <div class="preloader__pct" id="preloaderPct">0%</div>
+  </div>
+
+  <!-- 3D background canvas -->
+  <canvas id="bg-canvas"></canvas>
+  <div class="bg-overlay"></div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <a href="#home" class="brand" data-cursor="hover">
+      <span class="brand__mark">V<span class="brand__x">X</span></span>
+      <span class="brand__word">VEL<span>COMX</span></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#services" class="nav__link" data-cursor="hover">Services</a>
+      <a href="#process" class="nav__link" data-cursor="hover">Process</a>
+      <a href="#why" class="nav__link" data-cursor="hover">Why Us</a>
+      <a href="#work" class="nav__link" data-cursor="hover">Work</a>
+      <a href="#contact" class="nav__link" data-cursor="hover">Contact</a>
+    </nav>
+    <a href="#contact" class="btn btn--ghost nav__cta" data-cursor="hover">Start a Project</a>
+    <button class="nav__toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero__inner">
+        <div class="hero__badge reveal" data-cursor="hover">
+          <span class="dot"></span> Trusted IT &amp; AI engineering partner
+        </div>
+        <h1 class="hero__title">
+          <span class="line"><span>Engineering the</span></span>
+          <span class="line"><span>digital <em>future</em>,</span></span>
+          <span class="line"><span>one build at a time.</span></span>
+        </h1>
+        <p class="hero__sub reveal">
+          Velcomx is a full-stack IT studio crafting high-performance web &amp; mobile apps,
+          intelligent AI systems, autonomous agents and cloud infrastructure — built to scale.
+        </p>
+        <div class="hero__actions reveal">
+          <a href="#contact" class="btn btn--primary magnetic" data-cursor="hover">
+            Start your project <span class="btn__arrow">→</span>
+          </a>
+          <a href="#services" class="btn btn--line magnetic" data-cursor="hover">Explore services</a>
+        </div>
+        <div class="hero__meta reveal">
+          <div><strong>10+</strong><span>Service lines</span></div>
+          <div class="sep"></div>
+          <div><strong>24/7</strong><span>Support &amp; delivery</span></div>
+          <div class="sep"></div>
+          <div><strong>100%</strong><span>Custom engineered</span></div>
+        </div>
+      </div>
+      <a href="#stats" class="hero__scroll" data-cursor="hover">
+        <span>Scroll</span>
+        <span class="hero__mouse"><i></i></span>
+      </a>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats" id="stats">
+      <div class="container stats__grid">
+        <div class="stat reveal">
+          <div class="stat__num" data-count="10" data-suffix="+">0</div>
+          <div class="stat__label">Projects delivered</div>
+        </div>
+        <div class="stat reveal">
+          <div class="stat__num" data-count="12" data-suffix="+">0</div>
+          <div class="stat__label">Happy clients</div>
+        </div>
+        <div class="stat reveal">
+          <div class="stat__num" data-count="6" data-suffix="">0</div>
+          <div class="stat__label">Industries served</div>
+        </div>
+        <div class="stat reveal">
+          <div class="stat__num" data-count="99" data-suffix="%">0</div>
+          <div class="stat__label">Client satisfaction</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services section" id="services">
+      <div class="container">
+        <header class="section__head">
+          <span class="eyebrow reveal">What we do</span>
+          <h2 class="section__title reveal">
+            One studio, <span class="grad">every layer</span> of your digital stack.
+          </h2>
+          <p class="section__lead reveal">
+            From pixel to production to autonomous AI — Velcomx delivers end-to-end engineering
+            across the services modern businesses depend on.
+          </p>
+        </header>
+
+        <div class="services__grid">
+          <!-- Web Development -->
+          <article class="service-card tilt reveal" data-cursor="hover">
+            <div class="service-card__glow"></div>
+            <div class="service-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2.5" y="4" width="19" height="15" rx="2"/><path d="M2.5 8h19"/>
+                <circle cx="5.5" cy="6" r=".6" fill="currentColor"/><circle cx="7.5" cy="6" r=".6" fill="currentColor"/>
+                <path d="M9 15l-2-2 2-2M15 11l2 2-2 2"/>
+              </svg>
+            </div>
+            <h3 class="service-card__title">Web Development</h3>
+            <p class="service-card__text">
+              Blazing-fast, responsive websites &amp; web apps built with React, Next.js and modern
+              architectures — SEO-ready and conversion-focused.
+            </p>
+            <ul class="service-card__tags"><li>Next.js</li><li>React</li><li>Headless CMS</li></ul>
+            <span class="service-card__num">01</span>
+          </article>
+
+          <!-- Mobile Development -->
+          <article class="service-card tilt reveal" data-cursor="hover">
+            <div class="service-card__glow"></div>
+            <div class="service-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>
+              </svg>
+            </div>
+            <h3 class="service-card__title">Mobile Development</h3>
+            <p class="service-card__text">
+              Native &amp; cross-platform iOS and Android apps with fluid UX, offline-first data
+              and store-ready polish using Flutter and React Native.
+            </p>
+            <ul class="service-card__tags"><li>Flutter</li><li>iOS</li><li>Android</li></ul>
+            <span class="service-card__num">02</span>
+          </article>
+
+          <!-- AI Development -->
+          <article class="service-card tilt reveal" data-cursor="hover">
+            <div class="service-card__glow"></div>
+            <div class="service-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>
+              </svg>
+            </div>
+            <h3 class="service-card__title">AI Development</h3>
+            <p class="service-card__text">
+              Custom machine-learning models, LLM integrations and computer-vision pipelines
+              that turn your data into measurable advantage.
+            </p>
+            <ul class="service-card__tags"><li>LLMs</li><li>Vision</li><li>MLOps</li></ul>
+            <span class="service-card__num">03</span>
+          </article>
+
+          <!-- AI Agents -->
+          <article class="service-card tilt reveal service-card--featured" data-cursor="hover">
+            <div class="service-card__glow"></div>
+            <div class="service-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="4.5" y="7" width="15" height="11" rx="3"/><path d="M12 7V4M9 12h.01M15 12h.01M9.5 15.5h5"/>
+                <path d="M2.5 11v3M21.5 11v3"/>
+              </svg>
+            </div>
+            <h3 class="service-card__title">AI Agents</h3>
+            <p class="service-card__text">
+              Autonomous, tool-using agents that automate workflows, support customers and make
+              decisions — orchestrated, observable and production-grade.
+            </p>
+            <ul class="service-card__tags"><li>Agentic</li><li>RAG</li><li>Automation</li></ul>
+            <span class="service-card__num">04</span>
+          </article>
+
+          <!-- Cloud Services -->
+          <article class="service-card tilt reveal" data-cursor="hover">
+            <div class="service-card__glow"></div>
+            <div class="service-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M7 18a4 4 0 1 1 .8-7.9A5.5 5.5 0 0 1 18.5 11 3.5 3.5 0 0 1 18 18H7z"/>
+              </svg>
+            </div>
+            <h3 class="service-card__title">Cloud Services</h3>
+            <p class="service-card__text">
+              Scalable cloud architecture, migration and managed infrastructure on AWS, Azure
+              and GCP — secure, cost-optimized and always-on.
+            </p>
+            <ul class="service-card__tags"><li>AWS</li><li>Azure</li><li>Kubernetes</li></ul>
+            <span class="service-card__num">05</span>
+          </article>
+
+          <!-- Data Entry -->
+          <article class="service-card tilt reveal" data-cursor="hover">
+            <div class="service-card__glow"></div>
+            <div class="service-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <ellipse cx="12" cy="5.5" rx="7" ry="3"/><path d="M5 5.5v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6M5 11.5v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>
+              </svg>
+            </div>
+            <h3 class="service-card__title">Data Entry &amp; Ops</h3>
+            <p class="service-card__text">
+              Accurate, high-volume data entry, enrichment and processing with rigorous QA
+              and automation to keep your operations flawless.
+            </p>
+            <ul class="service-card__tags"><li>Accuracy</li><li>Automation</li><li>QA</li></ul>
+            <span class="service-card__num">06</span>
+          </article>
+
+          <!-- UI/UX Design -->
+          <article class="service-card tilt reveal" data-cursor="hover">
+            <div class="service-card__glow"></div>
+            <div class="service-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5z"/>
+              </svg>
+            </div>
+            <h3 class="service-card__title">UI / UX Design</h3>
+            <p class="service-card__text">
+              Research-driven product design, design systems and interaction prototypes that
+              make complex products feel effortless.
+            </p>
+            <ul class="service-card__tags"><li>Figma</li><li>Design systems</li><li>Prototyping</li></ul>
+            <span class="service-card__num">07</span>
+          </article>
+
+          <!-- DevOps -->
+          <article class="service-card tilt reveal" data-cursor="hover">
+            <div class="service-card__glow"></div>
+            <div class="service-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M12 2v3M12 19v3M22 12h-3M5 12H2M19 5l-2 2M7 17l-2 2M19 19l-2-2M7 7L5 5"/>
+              </svg>
+            </div>
+            <h3 class="service-card__title">DevOps &amp; Automation</h3>
+            <p class="service-card__text">
+              CI/CD pipelines, infrastructure-as-code and observability that ship faster with
+              fewer incidents and complete confidence.
+            </p>
+            <ul class="service-card__tags"><li>CI/CD</li><li>Terraform</li><li>Docker</li></ul>
+            <span class="service-card__num">08</span>
+          </article>
+
+          <!-- Cybersecurity -->
+          <article class="service-card tilt reveal" data-cursor="hover">
+            <div class="service-card__glow"></div>
+            <div class="service-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 2.5l7.5 3v5c0 5-3.3 8.6-7.5 10.5C7.8 19.1 4.5 15.5 4.5 10.5v-5z"/><path d="M9 12l2 2 4-4"/>
+              </svg>
+            </div>
+            <h3 class="service-card__title">Cybersecurity</h3>
+            <p class="service-card__text">
+              Audits, penetration testing and zero-trust architecture to protect your apps,
+              data and customers around the clock.
+            </p>
+            <ul class="service-card__tags"><li>Audits</li><li>Zero-trust</li><li>Compliance</li></ul>
+            <span class="service-card__num">09</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <section class="marquee-wrap" aria-hidden="true">
+      <div class="marquee">
+        <div class="marquee__track">
+          <span>React</span><span class="d">✦</span><span>Next.js</span><span class="d">✦</span>
+          <span>Node.js</span><span class="d">✦</span><span>Python</span><span class="d">✦</span>
+          <span>TypeScript</span><span class="d">✦</span><span>Flutter</span><span class="d">✦</span>
+          <span>AWS</span><span class="d">✦</span><span>Kubernetes</span><span class="d">✦</span>
+          <span>TensorFlow</span><span class="d">✦</span><span>LangChain</span><span class="d">✦</span>
+          <span>PostgreSQL</span><span class="d">✦</span>
+          <span>React</span><span class="d">✦</span><span>Next.js</span><span class="d">✦</span>
+          <span>Node.js</span><span class="d">✦</span><span>Python</span><span class="d">✦</span>
+          <span>TypeScript</span><span class="d">✦</span><span>Flutter</span><span class="d">✦</span>
+          <span>AWS</span><span class="d">✦</span><span>Kubernetes</span><span class="d">✦</span>
+          <span>TensorFlow</span><span class="d">✦</span><span>LangChain</span><span class="d">✦</span>
+          <span>PostgreSQL</span><span class="d">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="process section" id="process">
+      <div class="container">
+        <header class="section__head">
+          <span class="eyebrow reveal">How we work</span>
+          <h2 class="section__title reveal">A process built for <span class="grad">momentum</span>.</h2>
+          <p class="section__lead reveal">
+            Transparent, collaborative and relentlessly focused on outcomes — five steps from
+            idea to impact.
+          </p>
+        </header>
+
+        <div class="process__timeline">
+          <div class="process__line"><span id="processProgress"></span></div>
+
+          <div class="process-step reveal">
+            <div class="process-step__no">01</div>
+            <h3>Discover</h3>
+            <p>We dig into your goals, users and constraints to define a sharp, measurable scope.</p>
+          </div>
+          <div class="process-step reveal">
+            <div class="process-step__no">02</div>
+            <h3>Design</h3>
+            <p>Architecture, UX flows and prototypes that de-risk the build before a line of code.</p>
+          </div>
+          <div class="process-step reveal">
+            <div class="process-step__no">03</div>
+            <h3>Build</h3>
+            <p>Agile sprints with clean, tested code and weekly demos so you always see progress.</p>
+          </div>
+          <div class="process-step reveal">
+            <div class="process-step__no">04</div>
+            <h3>Launch</h3>
+            <p>Automated deployment, QA and performance tuning for a confident, smooth release.</p>
+          </div>
+          <div class="process-step reveal">
+            <div class="process-step__no">05</div>
+            <h3>Scale</h3>
+            <p>Monitoring, iteration and support that grows your product long after go-live.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY US -->
+    <section class="why section" id="why">
+      <div class="container why__grid">
+        <div class="why__intro">
+          <span class="eyebrow reveal">Why Velcomx</span>
+          <h2 class="section__title reveal">
+            Partners who <span class="grad">engineer outcomes</span>, not just deliverables.
+          </h2>
+          <p class="section__lead reveal">
+            We blend senior engineering, design craft and AI expertise into one accountable
+            team — so you move faster with less risk.
+          </p>
+          <a href="#contact" class="btn btn--primary magnetic reveal" data-cursor="hover">
+            Let's talk <span class="btn__arrow">→</span>
+          </a>
+        </div>
+
+        <div class="why__cards">
+          <div class="why-card reveal" data-cursor="hover">
+            <div class="why-card__ic">⚡</div>
+            <h3>Senior-only teams</h3>
+            <p>Every project is led by experienced engineers — no hand-offs to juniors.</p>
+          </div>
+          <div class="why-card reveal" data-cursor="hover">
+            <div class="why-card__ic">🛡️</div>
+            <h3>Security by default</h3>
+            <p>Best-practice security and compliance baked into everything we ship.</p>
+          </div>
+          <div class="why-card reveal" data-cursor="hover">
+            <div class="why-card__ic">🚀</div>
+            <h3>Ship fast, ship right</h3>
+            <p>Rapid delivery without cutting corners on quality or performance.</p>
+          </div>
+          <div class="why-card reveal" data-cursor="hover">
+            <div class="why-card__ic">🤝</div>
+            <h3>True partnership</h3>
+            <p>Transparent comms, fixed pricing options and a team invested in your wins.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="work section" id="work">
+      <div class="container">
+        <header class="section__head">
+          <span class="eyebrow reveal">Selected work</span>
+          <h2 class="section__title reveal">Products we're <span class="grad">proud of</span>.</h2>
+        </header>
+
+        <div class="work__grid work__grid--five">
+          <a class="work-card tilt reveal work-card--feature" data-cursor="hover">
+            <div class="work-card__media work-card__media--3">
+              <span class="work-card__emblem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="7" width="15" height="11" rx="3"/><path d="M12 7V4M9 12h.01M15 12h.01M9.5 15.5h5M2.5 11v3M21.5 11v3"/></svg></span>
+              <span class="work-card__pill">Our Product</span>
+            </div>
+            <div class="work-card__body">
+              <span class="work-card__tag">Our Product · AI Agents</span>
+              <h3>AgentX — AI Agent &amp; Automation Platform</h3>
+              <p>Our own platform to build AI agents and teams of agents — powered by multiple AI models — that automate real tasks across your computer.</p>
+            </div>
+          </a>
+          <a class="work-card tilt reveal" data-cursor="hover">
+            <div class="work-card__media work-card__media--1"><span class="work-card__emblem">✝</span></div>
+            <div class="work-card__body">
+              <span class="work-card__tag">Mobile · Church</span>
+              <h3>Grace Connect — Diocese of Tamil Nadu</h3>
+              <p>A community app with Mass timings, daily prayers, events &amp; giving — in one pleasing, easy-to-use UI.</p>
+            </div>
+          </a>
+          <a class="work-card tilt reveal" data-cursor="hover">
+            <div class="work-card__media work-card__media--2"><span class="work-card__emblem">✝</span></div>
+            <div class="work-card__body">
+              <span class="work-card__tag">Mobile · Parish</span>
+              <h3>Infant Jesus — Salem Parish App</h3>
+              <p>Announcements, prayer requests &amp; live streaming for Infant Jesus Church, Salem — clean UI, dependable functionality.</p>
+            </div>
+          </a>
+          <a class="work-card tilt reveal" data-cursor="hover">
+            <div class="work-card__media work-card__media--4">
+              <span class="work-card__emblem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-10.9 6.7L4 19.5l1.3-4.9A7.5 7.5 0 1 1 20 11.5z"/><path d="M9 10.5h6M9 13.5h4"/></svg></span>
+            </div>
+            <div class="work-card__body">
+              <span class="work-card__tag">WhatsApp · Retail</span>
+              <h3>Nellai Stores — WhatsApp Platform</h3>
+              <p>A WhatsApp management platform for a Tamil Nadu retailer — orders, broadcasts and customer chats handled from one simple dashboard.</p>
+            </div>
+          </a>
+          <a class="work-card tilt reveal" data-cursor="hover">
+            <div class="work-card__media work-card__media--5">
+              <span class="work-card__emblem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/><path d="M3 4h2l2.3 11.3a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.78L20.5 8H6"/></svg></span>
+            </div>
+            <div class="work-card__body">
+              <span class="work-card__tag">E-commerce · Retail</span>
+              <h3>MartHub — Supermarket Commerce &amp; POS</h3>
+              <p>A local e-commerce storefront plus a store-management &amp; billing system built for neighbourhood supermarkets.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testi section">
+      <div class="container">
+        <header class="section__head">
+          <span class="eyebrow reveal">Kind words</span>
+          <h2 class="section__title reveal">Loved by the communities we <span class="grad">build for</span>.</h2>
+        </header>
+        <div class="testi__grid">
+          <figure class="testi-card reveal" data-cursor="hover">
+            <div class="testi-card__stars">★★★★★</div>
+            <blockquote>"Velcomx delivered our church app with a pleasing, beautifully designed UI and excellent functionality. It has brought our community closer, and our congregation truly loves using it."</blockquote>
+            <figcaption><span class="av av--cross">✝</span><div><strong>His Excellency, the Bishop</strong><small>Catholic Diocese, Tamil Nadu</small></div></figcaption>
+          </figure>
+          <figure class="testi-card reveal" data-cursor="hover">
+            <div class="testi-card__stars">★★★★★</div>
+            <blockquote>"The church app Velcomx built for our parish is wonderful — a clean, pleasing UI with smooth, dependable functionality. Our parishioners are absolutely delighted with it."</blockquote>
+            <figcaption><span class="av av--cross">✝</span><div><strong>Rev. Fr., Parish Priest</strong><small>Infant Jesus Church, Salem</small></div></figcaption>
+          </figure>
+          <figure class="testi-card reveal" data-cursor="hover">
+            <div class="testi-card__stars">★★★★★</div>
+            <blockquote>"The WhatsApp management platform Velcomx built has completely streamlined how we handle customer orders and enquiries. It's simple, fast, and saves our team hours every single day."</blockquote>
+            <figcaption><span class="av">N</span><div><strong>Proprietor, Nellai Stores</strong><small>Tirunelveli, Tamil Nadu</small></div></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / CTA -->
+    <section class="contact section" id="contact">
+      <div class="container contact__inner">
+        <div class="contact__copy">
+          <span class="eyebrow reveal">Start a project</span>
+          <h2 class="contact__title reveal">
+            Let's build something <span class="grad">remarkable</span> together.
+          </h2>
+          <p class="section__lead reveal">
+            Tell us about your idea and we'll get back within one business day with next steps.
+          </p>
+          <ul class="contact__list reveal">
+            <li><span>✦</span> hello@velcomx.com</li>
+            <li><span>✦</span> Free 30-minute discovery call</li>
+            <li><span>✦</span> NDA-friendly, your IP stays yours</li>
+          </ul>
+        </div>
+
+        <form class="contact__form reveal" id="contactForm" novalidate>
+          <div class="field">
+            <input type="text" id="name" required placeholder=" " />
+            <label for="name">Your name</label>
+          </div>
+          <div class="field">
+            <input type="email" id="email" required placeholder=" " />
+            <label for="email">Email address</label>
+          </div>
+          <div class="field">
+            <select id="service">
+              <option value="">Service of interest</option>
+              <option>Web Development</option>
+              <option>Mobile Development</option>
+              <option>AI Development</option>
+              <option>AI Agents</option>
+              <option>Cloud Services</option>
+              <option>Data Entry &amp; Ops</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <textarea id="message" rows="4" required placeholder=" "></textarea>
+            <label for="message">Tell us about your project</label>
+          </div>
+          <button type="submit" class="btn btn--primary btn--block magnetic" data-cursor="hover">
+            Send message <span class="btn__arrow">→</span>
+          </button>
+          <p class="contact__note" id="formNote"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#home" class="brand" data-cursor="hover">
+          <span class="brand__mark">V<span class="brand__x">X</span></span>
+          <span class="brand__word">VEL<span>COMX</span></span>
+        </a>
+        <p>Engineering the digital future — web, mobile, AI, agents &amp; cloud, delivered by one accountable team.</p>
+        <div class="footer__social">
+          <a href="#" data-cursor="hover" aria-label="X">𝕏</a>
+          <a href="#" data-cursor="hover" aria-label="LinkedIn">in</a>
+          <a href="#" data-cursor="hover" aria-label="GitHub">gh</a>
+          <a href="#" data-cursor="hover" aria-label="Dribbble">dr</a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h4>Services</h4>
+        <a href="#services" data-cursor="hover">Web Development</a>
+        <a href="#services" data-cursor="hover">Mobile Development</a>
+        <a href="#services" data-cursor="hover">AI Development</a>
+        <a href="#services" data-cursor="hover">AI Agents</a>
+        <a href="#services" data-cursor="hover">Cloud Services</a>
+      </div>
+      <div class="footer__col">
+        <h4>Company</h4>
+        <a href="#process" data-cursor="hover">Process</a>
+        <a href="#why" data-cursor="hover">Why Us</a>
+        <a href="#work" data-cursor="hover">Work</a>
+        <a href="#contact" data-cursor="hover">Contact</a>
+      </div>
+      <div class="footer__col">
+        <h4>Get in touch</h4>
+        <a href="mailto:hello@velcomx.com" data-cursor="hover">hello@velcomx.com</a>
+        <a href="#contact" data-cursor="hover">Start a project</a>
+        <a href="#" data-cursor="hover">Careers</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© <span id="year">2026</span> Velcomx. All rights reserved.</span>
+      <span>Crafted with precision &amp; care.</span>
+    </div>
+  </footer>
+
+  <!-- Libraries (UMD globals, work from file://) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- App scripts -->
+  <script src="assets/js/scene.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

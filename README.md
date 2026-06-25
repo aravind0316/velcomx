@@ -1,34 +1,68 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# VELCOMX — IT Services Website
 
-## Getting Started
+A stunning, single-page marketing site for **Velcomx**, a full-stack IT & AI engineering studio.
+Built with vanilla HTML/CSS/JS plus **Three.js** (3D hero) and **GSAP + ScrollTrigger** (scroll
+animations). No build step required.
 
-First, run the development server:
+![Deep-blue VX theme](assets/css/styles.css)
+
+## ✨ Highlights
+
+- **3D animated hero** — a glowing wireframe core + particle starfield that reacts to your mouse and scroll (Three.js).
+- **Scroll animations** — reveal-on-scroll, animated stat counters, a scrubbed process timeline, and a marquee whose speed reacts to scroll velocity (GSAP ScrollTrigger).
+- **Micro-interactions** — custom cursor, magnetic buttons, 3D tilt service cards, animated preloader, mobile slide-in menu.
+- **Deep-blue VX identity** — palette, gradients and the `VX` monogram pulled straight from the brand mark.
+- **Fully responsive** — desktop → tablet → mobile, with `prefers-reduced-motion` fallbacks.
+
+## 🧱 Sections
+
+1. **Hero** — headline, value prop, CTAs, live 3D background
+2. **Stats** — animated counters
+3. **Services** — Web, Mobile, AI, AI Agents, Cloud, Data Entry, UI/UX, DevOps, Cybersecurity
+4. **Tech marquee** — scrolling stack ticker
+5. **Process** — 5-step timeline (Discover → Design → Build → Launch → Scale)
+6. **Why Velcomx** — differentiators
+7. **Work** — selected project showcase
+8. **Testimonials**
+9. **Contact** — validated enquiry form
+10. **Footer**
+
+## 🚀 Run it
+
+**Option A — just open the file**
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
+open index.html
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**Option B — local server (recommended, avoids any CDN/CORS quirks)**
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```bash
+node server.js          # → http://127.0.0.1:4173
+# or
+python3 -m http.server 4173
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## 🎨 Customise
 
-## Learn More
+- **Colors / theme:** edit the CSS variables at the top of [`assets/css/styles.css`](assets/css/styles.css).
+- **Copy & services:** edit the markup in [`index.html`](index.html).
+- **3D scene:** tweak the core, particles and rings in [`assets/js/scene.js`](assets/js/scene.js).
+- **Animations & interactions:** [`assets/js/main.js`](assets/js/main.js).
 
-To learn more about Next.js, take a look at the following resources:
+## 📁 Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+velcomex-site/
+├── index.html
+├── server.js              # zero-dependency static server
+├── assets/
+│   ├── css/styles.css
+│   └── js/
+│       ├── scene.js        # Three.js 3D background
+│       └── main.js         # GSAP scroll animations + UI
+└── README.md
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+> The contact form is a front-end demo (no backend). Wire the submit handler in
+> `assets/js/main.js` to your email service or API to make it live.
