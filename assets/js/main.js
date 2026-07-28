@@ -18,19 +18,20 @@
     const pct = $("#preloaderPct");
     if (!pre) return done();
     let p = 0;
+    // Keep the brand flash brief so it never delays first paint.
     const tick = setInterval(() => {
-      p += Math.random() * 18 + 6;
+      p += Math.random() * 28 + 16;
       if (p >= 100) {
         p = 100;
         clearInterval(tick);
         setTimeout(() => {
           pre.classList.add("done");
           done();
-        }, 350);
+        }, 200);
       }
       if (fill) fill.style.width = p + "%";
       if (pct) pct.textContent = Math.floor(p) + "%";
-    }, 150);
+    }, 80);
   }
 
   /* ---------------- Hero intro ---------------- */

@@ -159,6 +159,8 @@
   let t = 0;
   function animate() {
     requestAnimationFrame(animate);
+    // Efficiency: do no work while the tab is hidden.
+    if (document.hidden) return;
     t += reduced ? 0.0015 : 0.005;
 
     // Smooth mouse easing
@@ -196,7 +198,8 @@
     wireMat.opacity = 0.32 * fade;
     ringMat.opacity = 0.18 * fade;
 
-    renderer.render(scene, camera);
+    // Efficiency: only paint while the hero canvas is actually on screen.
+    if (scrollY < window.innerHeight * 1.5) renderer.render(scene, camera);
   }
   animate();
 

@@ -1,0 +1,6 @@
+# Velcomx — robots.txt
+User-agent: *
+Allow: /
+
+# Block nothing; the whole marketing site is indexable.
+Sitemap: https://www.velcomx.com/sitemap.xml

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Velcomx — Engineering the digital future">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#081541"/>
+      <stop offset="0.55" stop-color="#0a1c54"/>
+      <stop offset="1" stop-color="#040a1f"/>
+    </linearGradient>
+    <linearGradient id="x" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.18" r="0.6">
+      <stop offset="0" stop-color="#2563eb" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#2563eb" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+
+  <!-- VX monogram -->
+  <g transform="translate(96 150)" font-family="'Sora','Arial',sans-serif" font-weight="800">
+    <text x="0" y="120" font-size="170" fill="#ffffff">V<tspan fill="url(#x)">X</tspan></text>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="100" y="430" font-family="'Sora','Arial',sans-serif" font-weight="800" font-size="76" fill="#ffffff">
+    VEL<tspan fill="#60a5fa">COMX</tspan>
+  </text>
+
+  <!-- Tagline -->
+  <text x="104" y="500" font-family="'Inter','Arial',sans-serif" font-weight="500" font-size="34" fill="#b8c6e8">
+    Web · Mobile · AI · Cloud — engineered to scale.
+  </text>
+
+  <!-- Service chips -->
+  <g font-family="'Inter','Arial',sans-serif" font-weight="600" font-size="22" fill="#93c5fd">
+    <rect x="104" y="538" width="190" height="46" rx="23" fill="rgba(96,165,250,0.10)" stroke="#274690"/>
+    <text x="128" y="567">Web Development</text>
+    <rect x="312" y="538" width="180" height="46" rx="23" fill="rgba(96,165,250,0.10)" stroke="#274690"/>
+    <text x="336" y="567">AI Agents</text>
+    <rect x="510" y="538" width="180" height="46" rx="23" fill="rgba(96,165,250,0.10)" stroke="#274690"/>
+    <text x="534" y="567">Cloud</text>
+  </g>
+</svg>
