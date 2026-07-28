@@ -32,10 +32,18 @@ http
   .createServer((req, res) => {
     let urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
     if (urlPath === "/") urlPath = "/index.html";
-    const filePath = path.join(ROOT, path.normalize(urlPath));
+    let filePath = path.join(ROOT, path.normalize(urlPath));
     if (!filePath.startsWith(ROOT)) {
       res.writeHead(403).end("Forbidden");
       return;
+    }
+    // Clean URLs: "/privacy" serves "/privacy/index.html" (matches static-host behaviour).
+    if (!path.extname(filePath)) {
+      try {
+        if (fs.statSync(filePath).isDirectory()) filePath = path.join(filePath, "index.html");
+      } catch (_) {
+        /* fall through to the 404 below */
+      }
     }
     fs.readFile(filePath, (err, data) => {
       if (err) {
